@@ -15,7 +15,6 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 -- editor
 hl.env("EDITOR", "nvim")
 hl.env("VISUAL", "nvim")
-hl.env("SUDO_EDITOR", "nvim")
 
 -- QT
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct:qt6ct")
