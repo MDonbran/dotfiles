@@ -18,3 +18,6 @@ hl.env("VISUAL", "nvim")
 
 -- QT
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct:qt6ct")
+
+-- Hardware video acceleration
+hl.env("ANV_DEBUG", "video-decode,video-encode")

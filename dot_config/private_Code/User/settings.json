@@ -1,0 +1,57 @@
+
+{
+    "telemetry.telemetryLevel": "off",
+    "telemetry.feedback.enabled": false,
+    "telemetry.editStats.enabled": false,
+    "workbench.enableExperiments": false,
+    "workbench.colorTheme": "Dark+",
+    "workbench.preferredDarkColorTheme": "Dark+",
+    "workbench.startupEditor": "none",
+    "window.restoreWindows": "none",
+    "workbench.tips.enabled": false,
+    "extensions.ignoreRecommendations": true,
+    "breadcrumbs.enabled": false,
+    "editor.minimap.enabled": false,
+    "editor.stickyScroll.enabled": false,
+    "editor.smoothScrolling": false,
+    "editor.cursorSmoothCaretAnimation": "off",
+    "editor.hover.delay": 500,
+    "editor.occurrencesHighlight": "off",
+    "editor.selectionHighlight": false,
+    "editor.codeLens": false,
+    "editor.lightbulb.enabled": "off",
+    "editor.guides.bracketPairs": false,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.renderWhitespace": "selection",
+    "files.autoSave": "off",
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/node_modules/**": true,
+        "**/.venv/**": true,
+        "**/venv/**": true,
+        "**/__pycache__/**": true,
+        "**/dist/**": true,
+        "**/build/**": true
+    },
+    "search.exclude": {
+        "**/node_modules/**": true,
+        "**/.venv/**": true,
+        "**/venv/**": true,
+        "**/__pycache__/**": true,
+        "**/dist/**": true,
+        "**/build/**": true
+    },
+    "terminal.integrated.scrollback": 3000,
+    "terminal.integrated.enablePersistentSessions": false,
+    "extensions.autoUpdate": "off",
+    "extensions.autoCheckUpdates": false,
+    "update.mode": "manual",
+    "git.autofetch": false,
+    "workbench.editor.enablePreview": true,
+    "window.menuBarVisibility": "toggle",
+    "clips.defaultEnvironmentViews": {
+        "instances": true
+    }
+}
+

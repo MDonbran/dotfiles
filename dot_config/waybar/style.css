@@ -88,17 +88,6 @@ window#waybar.empty #window {
         inset 0 0 15px rgba(0, 207, 255, 0.1);
 }
 
-@keyframes pulse {
-    0% {
-        text-shadow: 0 0 4px #00bfff;
-        opacity: 1;
-    }
-    100% {
-        text-shadow: 0 0 12px #00cfff, 0 0 20px #00e6ff;
-        opacity: 0.9;
-    }
-}
-
 /* System modules */
 #window,
 #backlight,

@@ -47,7 +47,6 @@ hl.config({
     },
     dwindle = {
         preserve_split = false,
-        special_scale_factor = 0.95,
     },
     misc = {
         force_default_wallpaper = 0,
@@ -74,4 +73,10 @@ hl.window_rule({
     name = "suppress-maximize",
     match = { class = ".*" },
     suppress_event = "maximize",
+})
+
+hl.workspace_rule({
+    workspace = "special",
+    gaps_in = 8,
+    gaps_out = 16,
 })
