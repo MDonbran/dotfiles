@@ -13,14 +13,15 @@ hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("helium-browser"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 -- Screenshots
-hl.bind("Print", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" ~/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png']]))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | tee >(cliphist store) | wl-copy']]))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" ~/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png']]))
+hl.bind("Print", hl.dsp.exec_cmd([[sh -c 'grim -g "$(slurp)" - | tee >(cliphist store) | wl-copy']]))
 
 -- Utilities
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.local/bin/fuzzel-power.sh"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("~/.local/bin/fuzzel-search.sh"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd([[sh -c 'cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decode | wl-copy']]))
+hl.bind(mainMod .. " + V",
+    hl.dsp.exec_cmd([[sh -c 'cliphist list | fuzzel --dmenu --with-nth 2 | cliphist decode | wl-copy']]))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("hyprpicker -a -f hex"))
 
 -- Window movement and focus

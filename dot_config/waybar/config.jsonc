@@ -63,7 +63,7 @@
   "bluetooth": {
     "format": " {status}",
     "format-connected": " {device_alias}",
-    "format-connected-battery": " {device_alias} 󰁹 {device_battery_percentage}",
+    "format-connected-battery": " {device_alias} 󰁹 {device_battery_percentage}%",
     "tooltip": false,
     "on-click": "bash -c 'if bluetoothctl show | grep -q \"Powered: yes\"; then bluetoothctl power off; else bluetoothctl power on; fi'",
     "on-click-right": "kitty -e bluetui"

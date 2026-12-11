@@ -1,4 +1,4 @@
--- init.lua - Minimalist config (mejorado)
+-- init.lua - Minimalist config (mejorado, sin tree-sitter)
 
 -- Basic options
 local opt        = vim.opt
@@ -16,7 +16,7 @@ o.tabstop        = 4
 o.softtabstop    = 4
 o.smartindent    = true
 
--- Termguicolors (necesario para devicons y treesitter)
+-- Termguicolors
 o.termguicolors  = true
 
 -- Search
@@ -46,13 +46,13 @@ o.undofile       = true
 o.swapfile       = false
 o.backup         = false
 
--- Timeout for keyboard combinations (subido a 500 para leader con espacio)
+-- Timeout
 o.timeoutlen     = 500
 
 -- No initial messages
 opt.shortmess:append("sI")
 
--- Deshabilitar netrw ANTES de nvim-tree (recomendado por nvim-tree)
+-- Deshabilitar netrw
 g.loaded_netrw       = 1
 g.loaded_netrwPlugin = 1
 
@@ -78,42 +78,43 @@ vim.pack.add({
     -- Autocomplete
     { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
 
-    -- Treesitter
-    "https://github.com/nvim-treesitter/nvim-treesitter",
+    -- Syntax highlighting (reemplaza tree-sitter)
+    "https://github.com/sheerun/vim-polyglot",
 
     -- Git
     "https://github.com/lewis6991/gitsigns.nvim",
 
-    -- Comments
-    "https://github.com/numToStr/Comment.nvim",
-
     -- Formatting
     "https://github.com/stevearc/conform.nvim",
 
-    -- LSP/formatters/linters
+    -- LSP/formatters/linters (solo mason, sin mason-lspconfig)
     "https://github.com/williamboman/mason.nvim",
-    "https://github.com/williamboman/mason-lspconfig.nvim",
-    "https://github.com/neovim/nvim-lspconfig",
+
+    -- Java (nvim-jdtls sigue siendo necesario para Java)
     "https://github.com/mfussenegger/nvim-jdtls",
 })
 
 -- Plugin config
 
--- nvim-tree (netrw ya deshabilitado arriba)
+-- nvim-tree
 require("nvim-tree").setup()
 
--- Keymaps nvim-tree
 vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file explorer" })
 vim.keymap.set("n", "<leader>ef", "<cmd>NvimTreeFindFileToggle<CR>", { desc = "Find current file in tree" })
 
 -- telescope
-require("telescope").setup()
+require("telescope").setup({
+    defaults = {
+        file_ignore_patterns = { "node_modules", ".git/" },
+    },
+})
 local builtin = require("telescope.builtin")
 
--- Keymaps Telescope
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find files" })
 vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Live grep" })
 vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find buffers" })
+vim.keymap.set("n", "<leader>gf", builtin.git_files, { desc = "Git files" })
+vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Help tags" })
 
 -- blink.cmp (autocomplete)
 require("blink.cmp").setup({
@@ -129,9 +130,6 @@ require("blink.cmp").setup({
 
 -- gitsigns
 require("gitsigns").setup()
-
--- Comment
-require("Comment").setup()
 
 -- conform
 require("conform").setup({
@@ -149,46 +147,21 @@ require("conform").setup({
     },
 })
 
--- mason (LSP/formatters/linters)
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+    require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer" })
+
+-- mason (solo gestor de binarios, sin mason-lspconfig)
 require("mason").setup()
 
--- mason-lspconfig (auto-install LSP servers)
--- jdtls NO se incluye aquí: se gestiona exclusivamente vía nvim-jdtls
-require("mason-lspconfig").setup({
-    ensure_installed = {
-        "lua_ls",        -- Lua
-        "clangd",        -- C / C++
-        "rust_analyzer", -- Rust
-    },
-    automatic_installation = true,
-})
+-- Keymap diagnóstico manual
+vim.keymap.set("n", "<leader>dd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
--- treesitter (detect filetype and autostart)
-require("nvim-treesitter").setup()
-
-vim.api.nvim_create_autocmd("FileType", {
-    callback = function(ev)
-        local ft   = vim.bo[ev.buf].filetype
-        local lang = vim.treesitter.language.get_lang(ft) or ft
-
-        if not vim.treesitter.language.add(lang) then
-            if vim.tbl_contains(require("nvim-treesitter").get_available(), lang) then
-                require("nvim-treesitter").install(lang):wait(300000)
-            else
-                return
-            end
-        end
-        pcall(vim.treesitter.start)
-    end,
-})
-
--- Generic LSP
--- blink.cmp capabilities
+-- Generic LSP (API nativa de Neovim 0.12)
 local capabilities = require("blink.cmp").get_lsp_capabilities(
     vim.lsp.protocol.make_client_capabilities()
 )
 
--- Apply capabilities to any LSP server initiated
 vim.lsp.config("*", {
     capabilities = capabilities,
 })
@@ -208,7 +181,7 @@ vim.lsp.config("lua_ls", {
     },
 })
 
--- Enabled LSP servers (jdtls NO va aquí, lo gestiona nvim-jdtls)
+-- Enabled LSP servers
 vim.lsp.enable({
     "lua_ls",
     "clangd",
@@ -281,7 +254,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end,
 })
 
--- Rename terminal buffers for cleaner :ls
+-- Rename terminal buffers
 vim.api.nvim_create_autocmd("TermOpen", {
     callback = function()
         pcall(vim.api.nvim_buf_set_name, 0, "term: " .. vim.fn.getcwd())
